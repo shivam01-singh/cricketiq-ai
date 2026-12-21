@@ -1,0 +1,282 @@
+{
+  "source": {
+    "mode": "REAL",
+    "label": "Real historical IPL data (data/raw/)",
+    "n_matches": 1234,
+    "n_deliveries": 294729,
+    "seasons": [
+      2008,
+      2026
+    ],
+    "n_teams": 15
+  },
+  "trained_seconds": 52.7,
+  "match_model": {
+    "selected": "Gradient Boosting",
+    "test": {
+      "accuracy": 0.553763440860215,
+      "precision": 0.5,
+      "recall": 0.42168674698795183,
+      "f1": 0.45751633986928103,
+      "roc_auc": 0.558252427184466,
+      "log_loss": 0.6840698937630383,
+      "brier": 0.24568658196444693,
+      "n": 186
+    },
+    "comparison": [
+      {
+        "model": "Logistic Regression (baseline)",
+        "val_auc": 0.4651,
+        "val_log_loss": 0.7086,
+        "test_accuracy": 0.457,
+        "test_precision": 0.3676,
+        "test_recall": 0.3012,
+        "test_f1": 0.3311,
+        "test_roc_auc": 0.4307,
+        "test_log_loss": 0.7086,
+        "selected": false
+      },
+      {
+        "model": "Random Forest",
+        "val_auc": 0.4888,
+        "val_log_loss": 0.7058,
+        "test_accuracy": 0.5269,
+        "test_precision": 0.4576,
+        "test_recall": 0.3253,
+        "test_f1": 0.3803,
+        "test_roc_auc": 0.5063,
+        "test_log_loss": 0.6927,
+        "selected": false
+      },
+      {
+        "model": "Gradient Boosting",
+        "val_auc": 0.5163,
+        "val_log_loss": 0.7032,
+        "test_accuracy": 0.5538,
+        "test_precision": 0.5,
+        "test_recall": 0.4217,
+        "test_f1": 0.4575,
+        "test_roc_auc": 0.5583,
+        "test_log_loss": 0.6841,
+        "selected": true
+      },
+      {
+        "model": "XGBoost",
+        "val_auc": 0.4975,
+        "val_log_loss": 0.7193,
+        "test_accuracy": 0.5645,
+        "test_precision": 0.5156,
+        "test_recall": 0.3976,
+        "test_f1": 0.449,
+        "test_roc_auc": 0.5451,
+        "test_log_loss": 0.6902,
+        "selected": false
+      }
+    ]
+  },
+  "player_models": {
+    "bat_runs": [
+      {
+        "model": "Baseline (career average)",
+        "val_rmse": 21.0934,
+        "test_mae": 16.5205,
+        "test_rmse": 22.1612,
+        "test_r2": 0.1185,
+        "selected": false
+      },
+      {
+        "model": "Ridge Regression",
+        "val_rmse": 20.7947,
+        "test_mae": 16.2982,
+        "test_rmse": 22.0333,
+        "test_r2": 0.1287,
+        "selected": false
+      },
+      {
+        "model": "Random Forest",
+        "val_rmse": 20.8625,
+        "test_mae": 16.1446,
+        "test_rmse": 21.9416,
+        "test_r2": 0.1359,
+        "selected": false
+      },
+      {
+        "model": "Hist Gradient Boosting",
+        "val_rmse": 20.7021,
+        "test_mae": 16.1774,
+        "test_rmse": 21.9564,
+        "test_r2": 0.1347,
+        "selected": true
+      },
+      {
+        "model": "XGBoost",
+        "val_rmse": 20.7587,
+        "test_mae": 16.0978,
+        "test_rmse": 21.934,
+        "test_r2": 0.1365,
+        "selected": false
+      }
+    ],
+    "bat_sr": [
+      {
+        "model": "Baseline (career average)",
+        "val_rmse": 61.3236,
+        "test_mae": 48.3324,
+        "test_rmse": 62.0046,
+        "test_r2": -0.1568,
+        "selected": false
+      },
+      {
+        "model": "Ridge Regression",
+        "val_rmse": 55.969,
+        "test_mae": 45.588,
+        "test_rmse": 59.026,
+        "test_r2": -0.0484,
+        "selected": true
+      },
+      {
+        "model": "Random Forest",
+        "val_rmse": 56.5277,
+        "test_mae": 46.4695,
+        "test_rmse": 60.0492,
+        "test_r2": -0.085,
+        "selected": false
+      },
+      {
+        "model": "Hist Gradient Boosting",
+        "val_rmse": 56.222,
+        "test_mae": 46.3442,
+        "test_rmse": 60.0393,
+        "test_r2": -0.0847,
+        "selected": false
+      },
+      {
+        "model": "XGBoost",
+        "val_rmse": 56.0775,
+        "test_mae": 46.179,
+        "test_rmse": 59.8295,
+        "test_r2": -0.0771,
+        "selected": false
+      }
+    ],
+    "bat_cat": [
+      {
+        "model": "Majority-class baseline",
+        "val_f1_macro": 0.229,
+        "test_accuracy": 0.4927,
+        "test_precision": 0.1642,
+        "test_recall": 0.3333,
+        "test_f1": 0.22,
+        "selected": false
+      },
+      {
+        "model": "Logistic Regression",
+        "val_f1_macro": 0.3501,
+        "test_accuracy": 0.4977,
+        "test_precision": 0.3843,
+        "test_recall": 0.3863,
+        "test_f1": 0.3385,
+        "selected": false
+      },
+      {
+        "model": "Random Forest",
+        "val_f1_macro": 0.4366,
+        "test_accuracy": 0.4699,
+        "test_precision": 0.4572,
+        "test_recall": 0.4652,
+        "test_f1": 0.4479,
+        "selected": true
+      }
+    ],
+    "bowl_wkts": [
+      {
+        "model": "Baseline (career average)",
+        "val_rmse": 1.0653,
+        "test_mae": 0.8143,
+        "test_rmse": 1.0267,
+        "test_r2": -0.0318,
+        "selected": false
+      },
+      {
+        "model": "Ridge Regression",
+        "val_rmse": 1.0297,
+        "test_mae": 0.7685,
+        "test_rmse": 0.9988,
+        "test_r2": 0.0235,
+        "selected": true
+      },
+      {
+        "model": "Random Forest",
+        "val_rmse": 1.0351,
+        "test_mae": 0.776,
+        "test_rmse": 1.0001,
+        "test_r2": 0.021,
+        "selected": false
+      },
+      {
+        "model": "Hist Gradient Boosting",
+        "val_rmse": 1.0309,
+        "test_mae": 0.7702,
+        "test_rmse": 0.9984,
+        "test_r2": 0.0244,
+        "selected": false
+      },
+      {
+        "model": "XGBoost",
+        "val_rmse": 1.0312,
+        "test_mae": 0.7735,
+        "test_rmse": 0.9992,
+        "test_r2": 0.0228,
+        "selected": false
+      }
+    ],
+    "bowl_econ": [
+      {
+        "model": "Baseline (career average)",
+        "val_rmse": 3.3521,
+        "test_mae": 2.7994,
+        "test_rmse": 3.7386,
+        "test_r2": -0.1146,
+        "selected": false
+      },
+      {
+        "model": "Ridge Regression",
+        "val_rmse": 3.2737,
+        "test_mae": 2.8316,
+        "test_rmse": 3.8013,
+        "test_r2": -0.1523,
+        "selected": false
+      },
+      {
+        "model": "Random Forest",
+        "val_rmse": 3.2908,
+        "test_mae": 2.808,
+        "test_rmse": 3.7867,
+        "test_r2": -0.1435,
+        "selected": false
+      },
+      {
+        "model": "Hist Gradient Boosting",
+        "val_rmse": 3.2735,
+        "test_mae": 2.8135,
+        "test_rmse": 3.792,
+        "test_r2": -0.1466,
+        "selected": true
+      },
+      {
+        "model": "XGBoost",
+        "val_rmse": 3.2766,
+        "test_mae": 2.7993,
+        "test_rmse": 3.7732,
+        "test_r2": -0.1353,
+        "selected": false
+      }
+    ]
+  },
+  "clustering": {
+    "batters_k": 5,
+    "batters_silhouette": 0.2836,
+    "bowlers_k": 4,
+    "bowlers_silhouette": 0.2744
+  }
+}
